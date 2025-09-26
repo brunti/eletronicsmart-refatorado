@@ -8,8 +8,14 @@ import java.util.List;
 public class EstoqueService {
     private final EstoqueDAO estoqueDAO;
 
+    
     public EstoqueService(EstoqueDAO estoqueDAO) {
         this.estoqueDAO = estoqueDAO;
+    }
+
+    
+    public EstoqueService() {
+        this.estoqueDAO = new EstoqueDAO();
     }
 
     public boolean atualizarEstoque(int idProduto, int novaQuantidade) throws SQLException {

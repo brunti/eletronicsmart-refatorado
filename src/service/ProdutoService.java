@@ -12,11 +12,19 @@ public class ProdutoService {
         this.produtoDAO = new ProdutoDAO();
     }
 
-    public boolean cadastrarProduto(Produto produto) throws SQLException {
-        if (produto.getNome() == null || produto.getNome().isBlank()) {
-            throw new IllegalArgumentException("O nome do produto é obrigatório.");
-        }
-        return produtoDAO.inserir(produto);
+   public boolean cadastrarProduto(Produto produto) {
+    if (produto.getEstoqueId() <= 0) {
+        throw new IllegalArgumentException("ID do Estoque inválido!");
+    }
+    if (produto.getNome() == null || produto.getNome().isEmpty()) {
+        throw new IllegalArgumentException("Nome do produto não pode ser vazio!");
+    }
+
+    try {
+        return produtoDAO.inserir(produto); // aqui usamos o método que já existe
+    } catch (Exception e) {
+        return false;
+                          }
     }
 
     public boolean atualizarProduto(Produto produto) throws SQLException {

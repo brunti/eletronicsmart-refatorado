@@ -7,8 +7,15 @@ public class Cargo {
 
     public Cargo() {}
 
+    
     public Cargo(int idCargo, String nome, double salario) {
         this.idCargo = idCargo;
+        this.nome = nome;
+        this.salario = salario;
+    }
+
+    
+    public Cargo(String nome, double salario) {
         this.nome = nome;
         this.salario = salario;
     }

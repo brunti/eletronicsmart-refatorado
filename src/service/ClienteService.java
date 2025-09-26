@@ -46,4 +46,9 @@ public class ClienteService {
     public List<Cliente> listarClientes() throws SQLException {
         return clienteDAO.listarTodos();
     }
+    
+    public boolean validarCPF(String cpf) {
+    return cpf != null && cpf.matches("\\d{11}");
+}
+
 }
